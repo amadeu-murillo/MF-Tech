@@ -37,7 +37,7 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.whatsapp.trim()) {
-      alert('Por favor, preencha seu nome e telefone.');
+      alert('Por favor, preencha seu nome e WhatsApp.');
       return;
     }
     const code = onSubmit(formData);
@@ -58,73 +58,75 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
       name: '',
       whatsapp: '',
       deviceType: 'Placa de Vídeo (GPU)',
-      serviceCategory: 'Reparo de Placa de Vídeo / GPU',
+      serviceCategory: 'Reparo de Hardware & Placa-Mãe',
       description: '',
     });
   };
 
   return (
-    <div className="animate-fadeIn py-16">
+    <div className="animate-fadeIn py-10 sm:py-16">
       <div className="container mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
           <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">Triagem Online</span>
-          <h1 className="mt-2 text-3xl sm:text-5xl font-black text-white">Entrada em Bancada & Orçamento</h1>
-          <p className="mt-3 text-slate-400 text-sm sm:text-base">
-            Cadastre o equipamento para gerar seu protocolo oficial e dar andamento ao envio ou entrega técnica.
+          <h1 className="mt-2 text-2xl sm:text-4xl md:text-5xl font-black text-white">Entrada em Bancada</h1>
+          <p className="mt-2 text-slate-400 text-xs sm:text-base">
+            Cadastre seu equipamento para gerar o protocolo de atendimento e obter orientações de envio.
           </p>
         </div>
 
-        {/* 4 Etapas Informativas */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+        {/* 4 Etapas Informativas Mobile Friendly */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-8 sm:mb-12">
           {[
             { step: '1', title: 'Triagem Online', desc: 'Emissão da O.S.' },
             { step: '2', title: 'Recebimento', desc: 'Conferência física' },
-            { step: '3', title: 'Laudo 24h', desc: 'Inspeção microscópica' },
-            { step: '4', title: 'Reparo & Testes', desc: 'Estresse e garantia' },
+            { step: '3', title: 'Laudo em 24h', desc: 'Inspeção na bancada' },
+            { step: '4', title: 'Reparo & Teste', desc: 'Estresse térmico' },
           ].map((item, idx) => (
-            <div key={idx} className="p-4 rounded-2xl border border-slate-800 bg-slate-900/60">
-              <span className="text-2xl font-black text-cyan-400/40 mb-1 block">0{item.step}</span>
-              <h4 className="text-sm font-bold text-white mb-1">{item.title}</h4>
-              <p className="text-[11px] text-slate-400">{item.desc}</p>
+            <div key={idx} className="p-3.5 sm:p-4 rounded-2xl border border-slate-800 bg-slate-900/60">
+              <span className="text-xl sm:text-2xl font-black text-cyan-400/40 mb-0.5 block">0{item.step}</span>
+              <h4 className="text-xs sm:text-sm font-bold text-white mb-0.5">{item.title}</h4>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 leading-tight">{item.desc}</p>
             </div>
           ))}
         </div>
 
         {protocolGenerated ? (
-          <div className="rounded-3xl border border-cyan-500/40 bg-slate-900/90 p-8 sm:p-12 text-center shadow-2xl backdrop-blur-md animate-fadeIn">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 mx-auto mb-6">
-              <CheckCircle2 className="h-8 w-8" />
+          <div className="rounded-3xl border border-cyan-500/40 bg-slate-900/95 p-6 sm:p-12 text-center shadow-2xl backdrop-blur-md animate-fadeIn">
+            <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 mx-auto mb-5">
+              <CheckCircle2 className="h-7 w-7 sm:h-8 sm:w-8" />
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">Triagem Registrada com Sucesso!</h2>
-            <p className="text-slate-400 text-sm max-w-md mx-auto mb-8">
-              Protocolo gerado no laboratório. Use o código para acompanhar o status na bancada.
+            <h2 className="text-xl sm:text-3xl font-extrabold text-white mb-2">Triagem Registrada!</h2>
+            <p className="text-slate-400 text-xs sm:text-sm max-w-md mx-auto mb-6">
+              Protocolo gerado. Guarde este código para acompanhar o status e falar com o técnico.
             </p>
 
-            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 max-w-md mx-auto mb-8">
-              <p className="text-xs text-slate-400 uppercase font-bold tracking-wider mb-2">Protocolo Oficial</p>
+            <div className="bg-slate-950 p-5 sm:p-6 rounded-2xl border border-slate-800 max-w-md mx-auto mb-6">
+              <p className="text-[10px] sm:text-xs text-slate-400 uppercase font-bold tracking-wider mb-2">
+                Número do Protocolo
+              </p>
               <div className="flex items-center justify-center gap-3">
-                <span className="text-3xl sm:text-4xl font-black tracking-widest text-cyan-400">
+                <span className="text-2xl sm:text-4xl font-black tracking-widest text-cyan-400">
                   {protocolGenerated}
                 </span>
                 <button
                   onClick={() => handleCopy(protocolGenerated)}
-                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+                  className="p-2.5 rounded-xl bg-slate-800 active:bg-slate-700 text-slate-300 transition-colors"
                   title="Copiar Protocolo"
                 >
-                  {copiedProtocol ? <Check className="h-5 w-5 text-emerald-400" /> : <Copy className="h-5 w-5" />}
+                  {copiedProtocol ? <Check className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400" /> : <Copy className="h-4 w-4 sm:h-5 sm:w-5" />}
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row justify-center gap-4 max-w-lg mx-auto">
+            <div className="flex flex-col gap-3 max-w-md mx-auto">
               <a
                 href={whatsappUrlBuilder(
-                  `Olá! Gere o protocolo ${protocolGenerated} para o equipamento "${formData.deviceType}". Gostaria de prosseguir com o envio.`
+                  `Olá! Registrei a triagem ${protocolGenerated} para o equipamento "${formData.deviceType}". Gostaria de orientações para envio/entrega.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-emerald-600/25 hover:bg-emerald-500 transition-all text-sm"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-4 font-bold text-white shadow-lg shadow-emerald-600/25 active:bg-emerald-500 transition-all text-sm"
               >
                 <MessageSquare className="h-5 w-5" />
                 Enviar Dados no WhatsApp
@@ -135,14 +137,14 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
                   onQuickTrack(protocolGenerated);
                   onNavigate('rastreio');
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-6 py-3.5 font-semibold text-slate-200 hover:bg-slate-700 transition-all text-sm"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-6 py-3.5 font-semibold text-slate-200 active:bg-slate-700 transition-all text-sm"
               >
                 <Search className="h-4 w-4" />
-                Rastrear Agora
+                Rastrear O.S. Agora
               </button>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-500">
+            <div className="mt-6 pt-5 border-t border-slate-800 text-xs text-slate-500">
               <button onClick={resetForm} className="text-cyan-400 hover:underline">
                 Cadastrar outro equipamento
               </button>
@@ -151,9 +153,9 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8 sm:p-12 shadow-2xl backdrop-blur-md"
+            className="rounded-3xl border border-slate-800 bg-slate-900/80 p-5 sm:p-10 shadow-2xl backdrop-blur-md"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                   Nome Completo *
@@ -163,8 +165,8 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Ex: Gabriel Alves"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-sm text-white placeholder-slate-600 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-all"
+                  placeholder="Ex: Rodrigo Silva"
+                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-base sm:text-sm text-white placeholder-slate-600 focus:border-cyan-500 focus:outline-none transition-all"
                 />
               </div>
 
@@ -178,17 +180,17 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
                   value={formData.whatsapp}
                   onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                   placeholder="Ex: (43) 99999-9999"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-sm text-white placeholder-slate-600 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-all"
+                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-base sm:text-sm text-white placeholder-slate-600 focus:border-cyan-500 focus:outline-none transition-all"
                 />
               </div>
             </div>
 
-            {/* Seleção do Equipamento */}
-            <div className="mb-8">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">
+            {/* Seleção do Equipamento em Grid 2x2 no mobile */}
+            <div className="mb-6">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">
                 Tipo de Equipamento *
               </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                 {[
                   { label: 'Placa de Vídeo (GPU)', icon: Flame },
                   { label: 'Notebook / Laptop', icon: Laptop },
@@ -202,13 +204,13 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
                       type="button"
                       key={idx}
                       onClick={() => setFormData({ ...formData, deviceType: item.label })}
-                      className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between ${
+                      className={`p-3.5 sm:p-4 rounded-2xl border text-left transition-all flex flex-col justify-between ${
                         isSelected
-                          ? 'border-cyan-500 bg-cyan-500/10 text-white shadow-md shadow-cyan-500/10'
-                          : 'border-slate-800 bg-slate-950/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                          ? 'border-cyan-500 bg-cyan-500/10 text-white ring-1 ring-cyan-500/40'
+                          : 'border-slate-800 bg-slate-950/70 text-slate-400 active:border-slate-700'
                       }`}
                     >
-                      <Icon className={`h-6 w-6 mb-2 ${isSelected ? 'text-cyan-400' : 'text-slate-500'}`} />
+                      <Icon className={`h-5 w-5 mb-2 ${isSelected ? 'text-cyan-400' : 'text-slate-500'}`} />
                       <span className="text-xs font-bold leading-tight">{item.label}</span>
                     </button>
                   );
@@ -216,8 +218,8 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
               </div>
             </div>
 
-            {/* Categoria */}
-            <div className="mb-8">
+            {/* Categoria do Reparo (Reballing removido das opções ativas) */}
+            <div className="mb-6">
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                 Categoria Principal do Reparo
               </label>
@@ -225,9 +227,9 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
                 <select
                   value={formData.serviceCategory}
                   onChange={(e) => setFormData({ ...formData, serviceCategory: e.target.value })}
-                  className="w-full appearance-none rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-sm text-white focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-all"
+                  className="w-full appearance-none rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-base sm:text-sm text-white focus:border-cyan-500 focus:outline-none transition-all pr-10"
                 >
-                  <option value="Reparo de Placa de Vídeo / GPU">Reparo de Placa de Vídeo / GPU (Reballing / VRM / VRAM)</option>
+                  <option value="Desoxidação & Eliminação de Curtos em GPU">Desoxidação & Eliminação de Curtos em GPU</option>
                   <option value="Reparo de Hardware & Placa-Mãe">Reparo de Placa-Mãe Desktop (BIOS / Curtos / Soquete)</option>
                   <option value="Manutenção Térmica Preventiva">Revisão Térmica Preventiva (Thermal Pads & Pasta Térmica)</option>
                   <option value="Reparo de Notebook">Reparo de Notebook (Placa-mãe / Tela / Dobradiças)</option>
@@ -238,25 +240,25 @@ export const DiagnosisSection: React.FC<DiagnosisSectionProps> = ({
             </div>
 
             {/* Descrição */}
-            <div className="mb-8">
+            <div className="mb-6">
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
                 Descrição do Defeito / Histórico
               </label>
               <textarea
-                rows={4}
+                rows={3}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                placeholder="Descreva o que ocorre: ex. 'Artefatos na tela durante uso de carga 3D', 'Não aciona sinal de vídeo'..."
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-sm text-white placeholder-slate-600 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-all"
+                placeholder="Descreva o que acontece com o equipamento..."
+                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-base sm:text-sm text-white placeholder-slate-600 focus:border-cyan-500 focus:outline-none transition-all"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white font-bold text-base shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:opacity-95 transition-all flex items-center justify-center gap-2"
+              className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white font-bold text-base shadow-xl shadow-cyan-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
             >
               <Zap className="h-5 w-5" />
-              <span>Gerar Protocolo de Entrada Laboratorial</span>
+              <span>Gerar Protocolo de Entrada</span>
             </button>
           </form>
         )}

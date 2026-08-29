@@ -8,6 +8,7 @@ export interface ServiceItem {
   category: 'gpu' | 'hardware' | 'notebook' | 'software';
   title: string;
   badge: string;
+  isUnavailable?: boolean;
   shortDesc: string;
   turnaroundTime: string;
   features: string[];
