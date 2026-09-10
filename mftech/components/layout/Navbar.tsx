@@ -1,119 +1,111 @@
-import React, { useState } from 'react';
-import { Cpu, Zap, Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
-import { PageTab } from '@/types';
+'use client';
 
-interface NavbarProps {
-  currentPage: PageTab;
-  onNavigate: (page: PageTab) => void;
-  whatsappUrl: string;
-}
+import React, { useState, useEffect } from 'react';
 
-export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, whatsappUrl }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export default function Navbar() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  
+  const whatsappNumber = "5511999999999"; 
+  const whatsappMessage = encodeURIComponent("Olá! Estou no site e gostaria de tirar uma dúvida.");
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
-  const handleNav = (tab: PageTab) => {
-    onNavigate(tab);
-    setMobileMenuOpen(false);
-  };
-
-  const navLinks: { id: PageTab; label: string }[] = [
-    { id: 'home', label: 'Início' },
-    { id: 'servicos', label: 'Serviços & Reparos' },
-    { id: 'diagnostico', label: 'Orçamento & Triagem' },
-    { id: 'rastreio', label: 'Rastrear O.S.' },
-    { id: 'sobre', label: 'Laboratório & FAQ' },
-    { id: 'contato', label: 'Contato' },
-  ];
+  // Efeito para detectar o scroll e mudar o fundo do header
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl">
-      <div className="container mx-auto max-w-7xl flex h-20 items-center justify-between px-4 sm:px-6">
-        <button
-          onClick={() => handleNav('home')}
-          className="flex items-center gap-3 text-left focus:outline-none group"
-        >
-          <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all">
-            <div className="flex h-full w-full items-center justify-center rounded-[14px] bg-slate-950">
-              <Cpu className="h-6 w-6 text-cyan-400 group-hover:rotate-12 transition-transform duration-300" />
-            </div>
+    <header 
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        isScrolled 
+          ? 'bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm py-2' 
+          : 'bg-transparent py-5'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          
+          {/* Logo */}
+          <div className="flex-shrink-0 flex items-center cursor-pointer">
+            <span className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              MF <span className="text-blue-600">Tech</span>
+            </span>
           </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-xl font-black tracking-tight text-white">MF TECH</span>
-              <span className="rounded bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-bold text-cyan-400 border border-cyan-500/30">
-                LAB
-              </span>
-            </div>
-            <p className="text-[11px] font-medium tracking-wide text-slate-400">
-              Assistência & Hardware Avançado
-            </p>
-          </div>
-        </button>
 
-        <nav className="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-slate-800/80 text-sm font-medium text-slate-300">
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => handleNav(link.id)}
-              className={`px-4 py-1.5 rounded-full transition-all ${
-                currentPage === link.id
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-md shadow-blue-500/20'
-                  : 'hover:text-white hover:bg-slate-800/50'
-              }`}
+          {/* Menu Desktop */}
+          <nav className="hidden md:flex space-x-10 items-center">
+            <a href="#" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">
+              Início
+            </a>
+            <a href="#" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">
+              Especialidades
+            </a>
+            <a href="#" className="text-slate-600 hover:text-blue-600 font-medium transition-colors">
+              Logística
+            </a>
+            
+            {/* CTA Desktop - Harmonizado com os botões das outras seções */}
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold rounded-full text-white bg-blue-600 hover:bg-blue-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
             >
-              {link.label}
+              <span className="mr-2">💬</span> Fale Conosco
+            </a>
+          </nav>
+
+          {/* Botão Menu Mobile */}
+          <div className="flex md:hidden items-center">
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="text-slate-600 hover:text-blue-600 focus:outline-none p-2 bg-slate-100/50 rounded-full transition-colors"
+              aria-label="Abrir menu"
+            >
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {isMobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
             </button>
-          ))}
-        </nav>
+          </div>
 
-        <div className="hidden sm:flex items-center gap-3">
-          <button
-            onClick={() => handleNav('diagnostico')}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:opacity-95 transition-all active:scale-95"
-          >
-            <Zap className="h-4 w-4" />
-            <span>Entrada em Bancada</span>
-          </button>
         </div>
-
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-xl border border-slate-800 bg-slate-900 text-slate-300 hover:text-white"
-          aria-label="Alternar Menu"
-        >
-          {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-slate-800 bg-slate-950/98 px-4 py-5 backdrop-blur-2xl">
-          <div className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleNav(link.id)}
-                className={`flex items-center justify-between p-3 rounded-xl text-left text-sm font-medium ${
-                  currentPage === link.id ? 'bg-cyan-500/10 text-cyan-400 font-semibold' : 'text-slate-300'
-                }`}
-              >
-                <span>{link.label}</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            ))}
-            <div className="pt-4 mt-2 border-t border-slate-800/80">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20"
-              >
-                <MessageSquare className="h-4 w-4" />
-                Falar no WhatsApp da Bancada
-              </a>
-            </div>
-          </div>
+      {/* Menu Mobile Dropdown */}
+      <div 
+        className={`md:hidden absolute w-full bg-white border-b border-slate-100 shadow-xl transition-all duration-300 origin-top overflow-hidden ${
+          isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="px-4 py-6 space-y-3 bg-slate-50">
+          <a href="#" className="block px-4 py-3 text-base font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors">
+            Início
+          </a>
+          <a href="#" className="block px-4 py-3 text-base font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors">
+            Especialidades
+          </a>
+          <a href="#" className="block px-4 py-3 text-base font-semibold text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors">
+            Logística
+          </a>
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 flex items-center justify-center w-full px-5 py-4 text-base font-bold rounded-xl text-white bg-green-500 hover:bg-green-600 transition-colors shadow-md"
+          >
+            <span className="mr-2 text-xl">📱</span> Chamar no WhatsApp
+          </a>
         </div>
-      )}
+      </div>
     </header>
   );
-};
+}
